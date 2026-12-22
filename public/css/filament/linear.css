@@ -1,0 +1,511 @@
+/* ==========================================================================
+   Aplikasi Peminjaman Alat — tema panel admin (Filament 4)
+   Arah visual: Linear (awesome-design-md)
+   Kanvas #010102, tangga permukaan #0f1011 → #18191a, hairline #23252a,
+   tinta #f7f8f8, satu aksen lavender #5e6ad2, radius 8–16px.
+   File ini sengaja tidak dibungkus @layer agar menimpa style bawaan Filament.
+   ========================================================================== */
+
+:root {
+    --lp-canvas: #f7f8f8;
+    --lp-surface-1: #ffffff;
+    --lp-surface-2: #f1f3f5;
+    --lp-surface-3: #e8ebef;
+    --lp-hairline: #e2e5ea;
+    --lp-hairline-strong: #cfd4dc;
+    --lp-ink: #010102;
+    --lp-ink-muted: #3e3e44;
+    --lp-ink-subtle: #62666d;
+    --lp-ink-tertiary: #8a8f98;
+    --lp-accent: #5e6ad2;
+    --lp-accent-hover: #4c59c6;
+    --lp-accent-soft: rgba(94, 106, 210, 0.1);
+    --lp-accent-ring: rgba(94, 106, 210, 0.32);
+    --lp-hero-glow: rgba(94, 106, 210, 0.14);
+    --lp-sidebar: #ffffff;
+    --lp-topbar: rgba(247, 248, 248, 0.85);
+    --lp-dropdown: #ffffff;
+    --lp-shadow: 0 1px 2px rgba(1, 1, 2, 0.05), 0 16px 40px rgba(1, 1, 2, 0.08);
+    --lp-highlight: transparent;
+}
+
+.dark {
+    --lp-canvas: #010102;
+    --lp-surface-1: #0f1011;
+    --lp-surface-2: #141516;
+    --lp-surface-3: #18191a;
+    --lp-hairline: #23252a;
+    --lp-hairline-strong: #34343a;
+    --lp-ink: #f7f8f8;
+    --lp-ink-muted: #d0d6e0;
+    --lp-ink-subtle: #8a8f98;
+    --lp-ink-tertiary: #62666d;
+    --lp-accent: #5e6ad2;
+    --lp-accent-hover: #828fff;
+    --lp-accent-soft: rgba(94, 106, 210, 0.16);
+    --lp-accent-ring: rgba(130, 143, 255, 0.38);
+    --lp-hero-glow: rgba(94, 106, 210, 0.2);
+    --lp-sidebar: #050607;
+    --lp-topbar: rgba(1, 1, 2, 0.8);
+    --lp-dropdown: #141516;
+    --lp-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 24px 64px rgba(0, 0, 0, 0.55);
+    --lp-highlight: rgba(255, 255, 255, 0.05);
+}
+
+/* --------------------------------------------------------------------------
+   1. Dasar & tipografi
+   -------------------------------------------------------------------------- */
+
+.fi-body {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--lp-canvas);
+    color: var(--lp-ink);
+    letter-spacing: -0.011em;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+.fi-header-heading,
+.fi-simple-header-heading,
+.fi-section-header-heading,
+.fi-modal-heading,
+.fi-ta-header-heading {
+    letter-spacing: -0.025em;
+}
+
+.fi-header-heading {
+    font-weight: 600;
+    font-size: 1.625rem;
+    line-height: 1.2;
+}
+
+.fi-header-subheading {
+    color: var(--lp-ink-subtle);
+    font-size: 0.875rem;
+}
+
+.fi-page-header-main-ctn {
+    gap: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   2. Sidebar & topbar
+   -------------------------------------------------------------------------- */
+
+.fi-sidebar {
+    background-color: var(--lp-sidebar);
+    border-right: 1px solid var(--lp-hairline);
+}
+
+.fi-sidebar-header {
+    border-bottom: 1px solid var(--lp-hairline);
+}
+
+.fi-sidebar-item-btn {
+    border-radius: 8px;
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fi-sidebar-item-btn > .fi-icon,
+.fi-sidebar-item-btn > svg {
+    color: var(--lp-ink-subtle);
+}
+
+.fi-sidebar-item-btn:hover {
+    background-color: rgba(138, 143, 152, 0.12);
+}
+
+.fi-sidebar-item-label {
+    font-weight: 500;
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background-color: var(--lp-accent-soft);
+    color: var(--lp-ink);
+    box-shadow: inset 0 0 0 1px var(--lp-accent-ring);
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn:hover {
+    background-color: var(--lp-accent-soft);
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon,
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn > svg {
+    color: var(--lp-accent-hover);
+}
+
+.fi-sidebar-group-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.085em;
+    text-transform: uppercase;
+    color: var(--lp-ink-tertiary);
+}
+
+.fi-sidebar-group-btn:hover .fi-sidebar-group-label {
+    color: var(--lp-ink-subtle);
+}
+
+.fi-topbar {
+    background-color: var(--lp-topbar);
+    border-bottom: 1px solid var(--lp-hairline);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.fi-topbar .fi-input-wrp {
+    background-color: var(--lp-surface-1);
+    border-radius: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Kartu, section, tabel
+   -------------------------------------------------------------------------- */
+
+.fi-section:not(.fi-section-not-contained):not(.fi-aside) {
+    background-color: var(--lp-surface-1);
+    border: 1px solid var(--lp-hairline);
+    border-radius: 14px;
+    box-shadow: none;
+}
+
+.fi-section-header-heading {
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.fi-section-header-description {
+    font-size: 0.8125rem;
+    color: var(--lp-ink-subtle);
+}
+
+.fi-ta-ctn {
+    background-color: var(--lp-surface-1);
+    border: 1px solid var(--lp-hairline);
+    border-radius: 14px;
+    box-shadow: none;
+}
+
+.fi-ta-header-heading {
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.fi-ta-header-description {
+    font-size: 0.8125rem;
+    color: var(--lp-ink-subtle);
+}
+
+.fi-ta-header-cell {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--lp-ink-tertiary);
+}
+
+.fi-ta-row {
+    transition: background-color 0.12s ease;
+}
+
+.fi-ta-empty-state-heading {
+    font-weight: 600;
+    letter-spacing: -0.015em;
+}
+
+.fi-ta-empty-state-description {
+    color: var(--lp-ink-subtle);
+}
+
+.fi-ta-empty-state-icon-bg {
+    background-color: var(--lp-surface-2);
+    border: 1px solid var(--lp-hairline);
+}
+
+/* --------------------------------------------------------------------------
+   4. Kontrol: tombol, input, badge, dropdown, modal, tab
+   -------------------------------------------------------------------------- */
+
+.fi-btn {
+    border-radius: 8px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+}
+
+.fi-input-wrp {
+    border-radius: 8px;
+}
+
+.fi-badge {
+    border-radius: 999px;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+.fi-dropdown-panel {
+    background-color: var(--lp-dropdown);
+    border: 1px solid var(--lp-hairline-strong);
+    border-radius: 12px;
+    box-shadow: var(--lp-shadow);
+}
+
+.fi-modal-window {
+    background-color: var(--lp-surface-1);
+    border: 1px solid var(--lp-hairline);
+    border-radius: 16px;
+    box-shadow: var(--lp-shadow);
+}
+
+.fi-pagination-item-btn {
+    border-radius: 8px;
+}
+
+.fi-tabs {
+    gap: 0.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   5. Widget dashboard: statistik & grafik
+   -------------------------------------------------------------------------- */
+
+.fi-wi-stats-overview-stat {
+    background-color: var(--lp-surface-1);
+    border: 1px solid var(--lp-hairline);
+    border-radius: 12px;
+    box-shadow: none;
+    padding: 1.25rem 1.375rem;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.fi-wi-stats-overview-stat:hover {
+    background-color: var(--lp-surface-2);
+    border-color: var(--lp-hairline-strong);
+}
+
+.fi-wi-stats-overview-stat-label {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--lp-ink-subtle);
+    letter-spacing: 0;
+}
+
+.fi-wi-stats-overview-stat-label-ctn .fi-icon,
+.fi-wi-stats-overview-stat-label-ctn svg {
+    color: var(--lp-ink-tertiary);
+}
+
+.fi-wi-stats-overview-stat-value {
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--lp-ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.fi-wi-stats-overview-stat-description {
+    font-size: 0.75rem;
+}
+
+.fi-wi-chart .fi-wi-chart-frame {
+    min-height: 16rem;
+}
+
+/* --------------------------------------------------------------------------
+   6. Halaman login
+   -------------------------------------------------------------------------- */
+
+.fi-simple-layout {
+    background-color: var(--lp-canvas);
+    background-image: radial-gradient(55rem 28rem at 50% -6rem, var(--lp-hero-glow), transparent 65%);
+}
+
+.fi-simple-main {
+    background-color: var(--lp-surface-1);
+    border: 1px solid var(--lp-hairline);
+    border-radius: 18px;
+    box-shadow: var(--lp-shadow), inset 0 1px 0 var(--lp-highlight);
+    padding: 2.5rem;
+}
+
+.fi-simple-header-heading {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.fi-simple-header-subheading {
+    color: var(--lp-ink-subtle);
+    font-size: 0.875rem;
+    line-height: 1.55;
+}
+
+@media (max-width: 40rem) {
+    .fi-simple-main {
+        padding: 1.75rem 1.5rem;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   7. Hero dashboard (resources/views/filament/pages/dashboard-hero.blade.php)
+   -------------------------------------------------------------------------- */
+
+.lp-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.75rem;
+    border: 1px solid var(--lp-hairline);
+    border-radius: 16px;
+    background-color: var(--lp-surface-1);
+    background-image: radial-gradient(42rem 18rem at 0% 0%, var(--lp-hero-glow), transparent 65%);
+    box-shadow: inset 0 1px 0 var(--lp-highlight);
+    overflow: hidden;
+}
+
+.lp-hero-main {
+    min-width: min(100%, 22rem);
+    flex: 1 1 28rem;
+}
+
+.lp-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.085em;
+    text-transform: uppercase;
+    color: var(--lp-ink-subtle);
+}
+
+.lp-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background-color: var(--lp-accent);
+    box-shadow: 0 0 0 4px var(--lp-accent-soft);
+}
+
+.lp-hero-title {
+    margin-top: 0.75rem;
+    font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--lp-ink);
+}
+
+.lp-hero-desc {
+    margin-top: 0.5rem;
+    max-width: 38rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--lp-ink-subtle);
+}
+
+.lp-hero-meta {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.lp-meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.625rem;
+    border: 1px solid var(--lp-hairline);
+    border-radius: 999px;
+    background-color: var(--lp-surface-2);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--lp-ink-muted);
+}
+
+.lp-chip-icon {
+    width: 0.875rem;
+    height: 0.875rem;
+    color: var(--lp-ink-subtle);
+}
+
+.lp-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.lp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.25rem;
+    padding: 0 0.875rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.lp-btn-icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+.lp-btn-primary {
+    background-color: var(--lp-accent);
+    color: #ffffff;
+}
+
+.lp-btn-primary:hover {
+    background-color: var(--lp-accent-hover);
+    color: #ffffff;
+}
+
+.lp-btn-secondary {
+    background-color: var(--lp-surface-2);
+    border-color: var(--lp-hairline);
+    color: var(--lp-ink);
+}
+
+.lp-btn-secondary:hover {
+    background-color: var(--lp-surface-3);
+    border-color: var(--lp-hairline-strong);
+}
+
+.lp-btn:focus-visible {
+    outline: 2px solid var(--lp-accent);
+    outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   8. Responsif & aksesibilitas gerak
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 40rem) {
+    .lp-hero {
+        padding: 1.375rem;
+    }
+
+    .lp-hero-actions {
+        width: 100%;
+    }
+
+    .lp-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lp-btn,
+    .fi-wi-stats-overview-stat,
+    .fi-sidebar-item-btn,
+    .fi-ta-row {
+        transition: none;
+    }
+}

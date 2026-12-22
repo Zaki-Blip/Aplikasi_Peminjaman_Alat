@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\AssetReturns\Schemas;
 
+use App\Support\AssetCondition;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
@@ -13,50 +14,51 @@ class AssetReturnInfolist
     {
         return $schema
             ->components([
-                Section::make('Transaction Details')
-                    ->description('References Information For This Asset Return')
+                Section::make('Detail Transaksi')
+                    ->description('Referensi data untuk pengembalian alat ini.')
+                    ->icon('heroicon-o-arrow-uturn-left')
                     ->schema([
                         Grid::make(3)
-                        ->schema([
-                            TextEntry::make('ticket.ticket_number')
-                                ->label('Ticket Return'),
-                            TextEntry::make('user.name')
-                                ->label('Verified By'),
-                             TextEntry::make('returned_at')
-                                ->label('Return Date')
-                                ->dateTime(),
-                        ])
+                            ->schema([
+                                TextEntry::make('ticket.ticket_number')
+                                    ->label('No. Tiket')
+                                    ->placeholder('-'),
+                                TextEntry::make('user.name')
+                                    ->label('Diverifikasi Oleh')
+                                    ->placeholder('-'),
+                                TextEntry::make('returned_at')
+                                    ->label('Tanggal Pengembalian')
+                                    ->dateTime('d M Y • H:i')
+                                    ->placeholder('-'),
+                            ]),
                     ]),
-                Section::make('Asset Details')
-                ->description('Deatils Of Returned Item and Its State')
-                ->schema([
-                    Grid::make(3)
+                Section::make('Detail Alat')
+                    ->description('Kondisi alat yang dikembalikan.')
+                    ->icon('heroicon-o-cube')
                     ->schema([
-                        TextEntry::make('asset.name')
-                            ->label('Asset Name'),
-                        TextEntry::make('qty')
-                            ->label('Qty')
-                            ->numeric(),
-                        TextEntry::make('condition')
-                            ->label('Condition')
-                            ->badge()
-                            ->color(fn(string $state): string => match($state){
-                                'good' => 'success',
-                                'damaged' => 'warning',
-                                'lost' => 'danger'
-
-                        })
-                            ->formatStateUsing(fn(string $state): string => match($state){
-                                'good' => 'Good Condition',
-                                'damaged' => 'Broken',
-                                'lost' => 'Missing  '
-
-                        }),
-
-                    ])
-                ]),
+                        Grid::make(3)
+                            ->schema([
+                                TextEntry::make('asset.name')
+                                    ->label('Nama Alat')
+                                    ->placeholder('-'),
+                                TextEntry::make('qty')
+                                    ->label('Jumlah')
+                                    ->numeric(),
+                                TextEntry::make('condition')
+                                    ->label('Kondisi Alat')
+                                    ->badge()
+                                    ->formatStateUsing(fn (string $state): string => AssetCondition::label($state))
+                                    ->color(fn (string $state): string => AssetCondition::color($state)),
+                            ]),
+                    ]),
+                Section::make('Catatan')
+                    ->icon('heroicon-o-document-text')
+                    ->schema([
                         TextEntry::make('noted')
-                            ->label('Notes')
+                            ->label('Catatan')
+                            ->placeholder('-')
+                            ->columnSpanFull(),
+                    ]),
             ]);
     }
 }

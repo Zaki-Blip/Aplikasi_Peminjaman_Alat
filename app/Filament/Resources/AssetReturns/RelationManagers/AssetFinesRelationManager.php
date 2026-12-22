@@ -24,7 +24,7 @@ class AssetFinesRelationManager extends RelationManager
 {
     protected static string $relationship = 'assetFines';
 
-    protected static ?string $title = 'Asset Fines';
+    protected static ?string $title = 'Denda Alat';
 
     protected static ?string $recordTitleAttribute = 'type';
 
@@ -33,11 +33,11 @@ class AssetFinesRelationManager extends RelationManager
         return $schema
             ->components([
                 Select::make('type')
-                    ->label('Fine Type')
+                    ->label('Jenis Denda')
                     ->options([
-                        'late' => 'Late Return',
-                        'damaged' => 'Damaged',
-                        'lost' => 'Lost',
+                        'late' => 'Terlambat Pengembalian',
+                        'damaged' => 'Rusak',
+                        'lost' => 'Hilang',
                     ])
                     ->required()
                     ->live()
@@ -45,7 +45,7 @@ class AssetFinesRelationManager extends RelationManager
                         $record = $livewire->ownerRecord;
                         $ticket = $record->ticket;
 
-                        if (!$state || !$ticket) {
+                        if (! $state || ! $ticket) {
                             return;
                         }
 
@@ -58,7 +58,7 @@ class AssetFinesRelationManager extends RelationManager
 
                             $set(
                                 'noted',
-                                'Charged 100% of purchase price due to asset lost.'
+                                'Dikenakan 100% dari harga pembelian karena alat hilang.'
                             );
 
                             return;
@@ -66,7 +66,7 @@ class AssetFinesRelationManager extends RelationManager
 
                         // Late Return
                         if ($state === 'late') {
-                            if (!$ticket->due_at) {
+                            if (! $ticket->due_at) {
                                 return;
                             }
 
@@ -87,14 +87,14 @@ class AssetFinesRelationManager extends RelationManager
 
                                 $set(
                                     'noted',
-                                    "Late return by {$days} days. Rate: IDR 5,000/day."
+                                    "Terlambat {$days} hari. Tarif: Rp 5.000/hari."
                                 );
                             } else {
                                 $set('amount', 0);
 
                                 $set(
                                     'noted',
-                                    'No late fee. Returned on time.'
+                                    'Tidak ada denda keterlambatan. Dikembalikan tepat waktu.'
                                 );
                             }
 
@@ -107,19 +107,19 @@ class AssetFinesRelationManager extends RelationManager
 
                             $set(
                                 'noted',
-                                'Please describe the damage and repair cost here.'
+                                'Jelaskan kerusakan dan biaya perbaikan di sini.'
                             );
                         }
                     }),
 
                 TextInput::make('amount')
-                    ->label('Fine Amount')
-                    ->prefix('IDR')
+                    ->label('Nominal Denda')
+                    ->prefix('Rp')
                     ->numeric()
                     ->required(),
 
                 Textarea::make('noted')
-                    ->label('Noted')
+                    ->label('Catatan')
                     ->rows(3)
                     ->columnSpanFull(),
             ]);
@@ -132,7 +132,7 @@ class AssetFinesRelationManager extends RelationManager
 
             ->columns([
                 TextColumn::make('type')
-                    ->label('Fine Type')
+                    ->label('Jenis Denda')
                     ->badge()
                     ->color(
                         fn (string $state): string => match ($state) {
@@ -144,26 +144,26 @@ class AssetFinesRelationManager extends RelationManager
                     )
                     ->formatStateUsing(
                         fn (string $state): string => match ($state) {
-                            'late' => 'Late Return',
-                            'damaged' => 'Damaged',
-                            'lost' => 'Lost',
+                            'late' => 'Terlambat Pengembalian',
+                            'damaged' => 'Rusak',
+                            'lost' => 'Hilang',
                             default => ucfirst($state),
                         }
                     ),
 
                 TextColumn::make('amount')
-                    ->label('Fine Amount')
+                    ->label('Nominal Denda')
                     ->numeric()
-                    ->money('IDR'),
+                    ->money('IDR', locale: 'id'),
 
                 TextColumn::make('noted')
-                    ->label('Noted')
+                    ->label('Catatan')
                     ->limit(30)
                     ->wrap(),
 
                 TextColumn::make('created_at')
-                    ->label('Created At')
-                    ->dateTime()
+                    ->label('Dibuat Pada')
+                    ->dateTime('d M Y • H:i')
                     ->since(),
             ])
 

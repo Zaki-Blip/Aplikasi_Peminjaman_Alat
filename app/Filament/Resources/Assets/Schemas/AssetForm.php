@@ -41,17 +41,18 @@ class AssetForm
             ->components([
                 Group::make()
                     ->schema([
-                        Fieldset::make('Asset Detail')
+                        Fieldset::make('Detail Aset')
                             ->schema([
                                 Select::make('category_id')
                                     ->required()
                                     ->relationship('category', 'name')
-                                    ->label('Category')
+                                    ->label('Kategori')
+                                    ->searchable()
                                     ->reactive()
                                     ->afterStateUpdated(function (Get $get, Set $set) {
                                         $category = Category::find($get('category_id'));
 
-                                        if (!$category) {
+                                        if (! $category) {
                                             return;
                                         }
 
@@ -85,33 +86,39 @@ class AssetForm
                                     }),
 
                                 TextInput::make('code')
+                                    ->label('Kode Alat')
+                                    ->helperText('Terisi otomatis dari kategori.')
                                     ->readOnly()
                                     ->reactive()
                                     ->required(),
 
                                 TextInput::make('name')
+                                    ->label('Nama Alat')
+                                    ->placeholder('Contoh: Mikroskop Binokuler')
                                     ->required(),
 
                                 TextInput::make('purchase_price')
-                                    ->label('Purchase Price')
+                                    ->label('Harga Pembelian')
+                                    ->prefix('Rp')
                                     ->numeric(),
 
                                 TextInput::make('procurement_year')
-                                    ->label('Procurement Year')
+                                    ->label('Tahun Pengadaan')
                                     ->numeric(),
 
                                 TextInput::make('funding_source')
-                                    ->label('Funding Source'),
+                                    ->label('Sumber Dana')
+                                    ->placeholder('Contoh: BOS'),
 
                                 RichEditor::make('description')
-                                    ->label('Description')
+                                    ->label('Deskripsi')
                                     ->columnSpanFull()
                                     ->extraAttributes([
                                         'style' => 'min-height: 250px',
                                     ]),
 
                                 FileUpload::make('image')
-                                    ->label('Asset Picture')
+                                    ->label('Foto Alat')
                                     ->disk('public')
                                     ->directory('Asset Picture')
                                     ->default(null)
@@ -119,74 +126,69 @@ class AssetForm
                             ]),
 
                         Toggle::make('is_available')
+                            ->label('Tersedia untuk Dipinjam')
                             ->required(),
                     ])
                     ->columnSpan(2),
 
-                Fieldset::make('Asset Condition')
+                Fieldset::make('Kondisi & Stok')
                     ->schema([
                         TextInput::make('good_qty')
                             ->required()
-                            ->label('Good')
+                            ->label('Baik')
                             ->numeric()
                             ->default(0)
                             ->reactive()
                             ->afterStateUpdated(
-                                fn (Get $get, Set $set) =>
-                                    self::recalculateStock($get, $set)
+                                fn (Get $get, Set $set) => self::recalculateStock($get, $set)
                             ),
 
                         TextInput::make('damaged_qty')
                             ->required()
-                            ->label('Damaged')
+                            ->label('Rusak')
                             ->numeric()
                             ->default(0)
                             ->reactive()
                             ->afterStateUpdated(
-                                fn (Get $get, Set $set) =>
-                                    self::recalculateStock($get, $set)
+                                fn (Get $get, Set $set) => self::recalculateStock($get, $set)
                             ),
 
                         TextInput::make('borrowed_qty')
                             ->required()
-                            ->label('Borrowed')
+                            ->label('Dipinjam')
                             ->numeric()
                             ->default(0)
                             ->reactive()
                             ->afterStateUpdated(
-                                fn (Get $get, Set $set) =>
-                                    self::recalculateStock($get, $set)
+                                fn (Get $get, Set $set) => self::recalculateStock($get, $set)
                             ),
 
                         TextInput::make('lost_qty')
                             ->required()
-                            ->label('Lost')
+                            ->label('Hilang')
                             ->numeric()
                             ->default(0)
                             ->reactive()
                             ->afterStateUpdated(
-                                fn (Get $get, Set $set) =>
-                                    self::recalculateStock($get, $set)
+                                fn (Get $get, Set $set) => self::recalculateStock($get, $set)
                             ),
 
                         TextInput::make('available_qty')
                             ->numeric()
                             ->dehydrated(false)
-                            ->label('Available')
-                            ->belowContent(
-                                'Available Assets For Borrowing'
-                            )
+                            ->label('Tersedia')
+                            ->belowContent('Jumlah alat yang siap dipinjam.')
                             ->readOnly()
                             ->default(0)
                             ->afterStateHydrated(
-                                fn (Get $get, Set $set) =>
-                                    self::recalculateStock($get, $set)
+                                fn (Get $get, Set $set) => self::recalculateStock($get, $set)
                             ),
 
                         TextInput::make('total_qty')
                             ->numeric()
                             ->required()
                             ->label('Total')
+                            ->helperText('Total seluruh unit alat.')
                             ->default(0),
                     ])
                     ->columnSpan(1),

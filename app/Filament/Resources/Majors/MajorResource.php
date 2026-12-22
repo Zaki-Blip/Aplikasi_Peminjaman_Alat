@@ -11,20 +11,30 @@ use App\Filament\Resources\Majors\Schemas\MajorInfolist;
 use App\Filament\Resources\Majors\Tables\MajorsTable;
 use App\Models\Major;
 use BackedEnum;
-use UnitEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class MajorResource extends Resource
 {
     protected static ?string $model = Major::class;
+
+    protected static ?string $navigationLabel = 'Jurusan';
+
+    protected static ?string $modelLabel = 'Jurusan';
+
+    protected static ?string $pluralModelLabel = 'Jurusan';
+
+    protected static ?string $recordTitleAttribute = 'name';
+
     protected static ?int $navigationSort = 3;
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-book-open';
+
     protected static string|BackedEnum|null $activeNavigationIcon = 'heroicon-s-book-open';
-    protected static string|UnitEnum|null $navigationGroup = 'Student Management';
-    protected static ?string $recordTitleAttribute = 'name';
+
+    protected static string|UnitEnum|null $navigationGroup = 'Data Akademik';
 
     public static function form(Schema $schema): Schema
     {

@@ -6,7 +6,6 @@ use App\Filament\Resources\Students\Pages\CreateStudent;
 use App\Filament\Resources\Students\Pages\EditStudent;
 use App\Filament\Resources\Students\Pages\ListStudents;
 use App\Filament\Resources\Students\Pages\ViewStudent;
-//use App\Filament\Resources\Students\Pages\ViewStudents;
 use App\Filament\Resources\Students\Schemas\StudentForm;
 use App\Filament\Resources\Students\Schemas\StudentInfolist;
 use App\Filament\Resources\Students\Tables\StudentsTable;
@@ -20,13 +19,22 @@ use UnitEnum;
 class StudentResource extends Resource
 {
     protected static ?string $model = Student::class;
+
+    protected static ?string $navigationLabel = 'Siswa';
+
+    protected static ?string $modelLabel = 'Siswa';
+
+    protected static ?string $pluralModelLabel = 'Siswa';
+
+    protected static ?string $recordTitleAttribute = 'nisn';
+
     protected static ?int $navigationSort = 1;
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-academic-cap';
-    protected static string|BackedEnum|null $activeNavigationIcon = 'heroicon-s-academic-cap';
-    protected static string|UnitEnum|null $navigationGroup = 'Student Management';
-    protected static ?string $recordTitleAttribute = 'id';
 
+    protected static string|BackedEnum|null $activeNavigationIcon = 'heroicon-s-academic-cap';
+
+    protected static string|UnitEnum|null $navigationGroup = 'Data Akademik';
 
     public static function form(Schema $schema): Schema
     {

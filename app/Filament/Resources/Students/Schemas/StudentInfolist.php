@@ -6,7 +6,6 @@ use Filament\Infolists\Components\ImageEntry;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
-use Filament\Support\Icons\Heroicon;
 
 class StudentInfolist
 {
@@ -14,38 +13,50 @@ class StudentInfolist
     {
         return $schema
             ->components([
-                Section::make('Profile Picture')
+                Section::make('Foto Profil')
+                    ->icon('heroicon-o-camera')
                     ->schema([
                         ImageEntry::make('profile_picture')
-                        ->hiddenlabel()
-                        ->imageHeight(150)
-                        ->alignCenter()
-                        ->disk('public')
-
-                    ])->columnSpan(1),
-                Section::make('Student Information')
+                            ->hiddenLabel()
+                            ->imageHeight(150)
+                            ->alignCenter()
+                            ->disk('public')
+                            ->placeholder('Belum ada foto'),
+                    ])
+                    ->columnSpan(1),
+                Section::make('Informasi Siswa')
+                    ->icon('heroicon-o-academic-cap')
                     ->schema([
-                    TextEntry::make('user.name')
-                        ->label('Student Name')
-                        ->icon(Heroicon::UserCircle),
-                    TextEntry::make('classroom.name')
-                        ->label('Class')
-                        ->icon(Heroicon::BuildingOffice),
-
-                    TextEntry::make('nisn')
-                        ->label('NISN')
-                        ->icon(Heroicon::Identification),
-                    TextEntry::make('gender')
-                        ->label('Gender')
-                        ->badge(),
-                    TextEntry::make('phone_number')
-                        ->label('Phone Number')
-                        ->icon(Heroicon::Phone),
-                    TextEntry::make('address')
-                        ->label('Address')
-                        ->icon(Heroicon::MapPin)
-                        ])->columnSpan(2)
-                        ->columns(3),
-            ])->columns(3);
+                        TextEntry::make('user.name')
+                            ->label('Nama Siswa')
+                            ->icon('heroicon-o-user-circle'),
+                        TextEntry::make('classroom.name')
+                            ->label('Kelas')
+                            ->icon('heroicon-o-building-office')
+                            ->placeholder('-'),
+                        TextEntry::make('nisn')
+                            ->label('NISN')
+                            ->icon('heroicon-o-identification'),
+                        TextEntry::make('gender')
+                            ->label('Jenis Kelamin')
+                            ->formatStateUsing(fn (?string $state): string => match ($state) {
+                                'male' => 'Laki-laki',
+                                'female' => 'Perempuan',
+                                default => (string) $state,
+                            })
+                            ->badge()
+                            ->color(fn (?string $state): string => $state === 'male' ? 'info' : 'primary'),
+                        TextEntry::make('phone_number')
+                            ->label('Nomor Telepon')
+                            ->icon('heroicon-o-phone'),
+                        TextEntry::make('address')
+                            ->label('Alamat')
+                            ->icon('heroicon-o-map-pin')
+                            ->placeholder('-'),
+                    ])
+                    ->columns(3)
+                    ->columnSpan(2),
+            ])
+            ->columns(3);
     }
 }

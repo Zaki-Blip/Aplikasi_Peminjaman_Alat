@@ -14,6 +14,7 @@ use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\Layout\Grid;
 use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 
 class StudentsTable
@@ -28,60 +29,71 @@ class StudentsTable
             ])
             ->columns([
                 Grid::make([
-                    'default' => 1
+                    'default' => 1,
                 ])->schema([
                     Stack::make([
-                    ImageColumn::make('profile_picture')
-                    ->label('Profile Picture')
-                    ->imageSize(100)
-                    ->disk('public')
-                    ->width(100),
-                    TextColumn::make('user.name')
-                    ->label('Students Name')
-                    ->sortable()
-                    ->weight(FontWeight::Bold)
-                        ->searchable(),
-                    TextColumn::make('nisn')
-                    ->label('NISN')
-                    ->icon(Heroicon::Identification)
-                        ->searchable()
-                        ->sortable(),
-                    TextColumn::make('classroom.name')
-                    ->label('Class')
-                    ->icon(Heroicon::BuildingOffice)
-                        ->numeric()
-                        ->sortable(),
-
-                    TextColumn::make('phone_number')
-                        ->label('Phone Number')
-                        ->icon(Heroicon::Phone)
-                        ->searchable(),
-                    TextColumn::make('gender')
-                        ->label('Gender')
-                        ->badge()
-                        ->searchable(),
+                        ImageColumn::make('profile_picture')
+                            ->label('Foto Profil')
+                            ->imageSize(100)
+                            ->disk('public')
+                            ->width(100),
+                        TextColumn::make('user.name')
+                            ->label('Nama Siswa')
+                            ->sortable()
+                            ->weight(FontWeight::Bold)
+                            ->searchable(),
+                        TextColumn::make('nisn')
+                            ->label('NISN')
+                            ->icon(Heroicon::Identification)
+                            ->searchable()
+                            ->sortable(),
+                        TextColumn::make('classroom.name')
+                            ->label('Kelas')
+                            ->icon(Heroicon::BuildingOffice)
+                            ->placeholder('-')
+                            ->sortable(),
+                        TextColumn::make('phone_number')
+                            ->label('Nomor Telepon')
+                            ->icon(Heroicon::Phone)
+                            ->searchable(),
+                        TextColumn::make('gender')
+                            ->label('Jenis Kelamin')
+                            ->formatStateUsing(fn (?string $state): string => match ($state) {
+                                'male' => 'Laki-laki',
+                                'female' => 'Perempuan',
+                                default => (string) $state,
+                            })
+                            ->badge()
+                            ->color(fn (?string $state): string => $state === 'male' ? 'info' : 'primary'),
                     ]),
-
                 ]),
-
-
             ])
             ->filters([
-                //
+                SelectFilter::make('classroom_id')
+                    ->label('Kelas')
+                    ->relationship('classroom', 'name'),
+                SelectFilter::make('gender')
+                    ->label('Jenis Kelamin')
+                    ->options([
+                        'male' => 'Laki-laki',
+                        'female' => 'Perempuan',
+                    ]),
             ])
             ->recordActions([
                 ViewAction::make()
-                ->modalHeading(fn ($record) => $record->user->name),
+                    ->modalHeading(fn ($record) => $record->user->name),
                 ActionGroup::make([
                     EditAction::make(),
                     DeleteAction::make(),
-                ])
+                ]),
             ])
-
             ->toolbarActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),
                 ]),
-            ]);
+            ])
+            ->emptyStateHeading('Belum ada siswa')
+            ->emptyStateDescription('Tambahkan data siswa untuk mulai mencatat peminjaman.')
+            ->emptyStateIcon('heroicon-o-academic-cap');
     }
 }

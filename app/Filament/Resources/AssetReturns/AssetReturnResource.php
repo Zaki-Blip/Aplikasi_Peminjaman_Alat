@@ -14,15 +14,27 @@ use App\Models\AssetReturn;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
-//use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class AssetReturnResource extends Resource
 {
     protected static ?string $model = AssetReturn::class;
 
+    protected static ?string $navigationLabel = 'Pengembalian';
+
+    protected static ?string $modelLabel = 'Pengembalian';
+
+    protected static ?string $pluralModelLabel = 'Pengembalian';
+
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-arrow-uturn-left';
+
     protected static string|BackedEnum|null $activeNavigationIcon = 'heroicon-s-arrow-uturn-left';
+
+    protected static string|UnitEnum|null $navigationGroup = 'Operasional';
+
+    protected static ?int $navigationSort = 2;
+
     protected static ?string $recordTitleAttribute = 'id';
 
     public static function form(Schema $schema): Schema

@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('assets', function (Blueprint $table) {
-            $table->decimal('purchase_price',15,2)->nullable();
+            $table->decimal('purchace_price',15,2)->nullable();
             $table->year('procurment_year')->nullable();
             $table->string('funding_source')->nullable();
         });

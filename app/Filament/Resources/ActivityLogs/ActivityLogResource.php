@@ -14,14 +14,25 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 use Spatie\Activitylog\Models\Activity;
+use UnitEnum;
 
 class ActivityLogResource extends Resource
 {
     protected static ?string $model = Activity::class;
 
+    protected static ?string $navigationLabel = 'Log Aktivitas';
+
+    protected static ?string $modelLabel = 'Log Aktivitas';
+
+    protected static ?string $pluralModelLabel = 'Log Aktivitas';
+
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-clock';
 
     protected static string|BackedEnum|null $activeNavigationIcon = 'heroicon-s-clock';
+
+    protected static string|UnitEnum|null $navigationGroup = 'Sistem';
+
+    protected static ?int $navigationSort = 1;
 
     protected static ?string $recordTitleAttribute = 'id';
 

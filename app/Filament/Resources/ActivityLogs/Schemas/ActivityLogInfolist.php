@@ -2,10 +2,10 @@
 
 namespace App\Filament\Resources\ActivityLogs\Schemas;
 
+use App\Filament\Resources\ActivityLogs\Tables\ActivityLogsTable;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
-//use Filament\Tables\Columns\TextColumn;
 
 class ActivityLogInfolist
 {
@@ -13,20 +13,33 @@ class ActivityLogInfolist
     {
         return $schema
             ->components([
-                Section::make('Information')
+                Section::make('Informasi Aktivitas')
+                    ->description('Detail catatan aktivitas pengguna.')
+                    ->icon('heroicon-o-clock')
                     ->schema([
-                TextEntry::make('causer.name')
-                    ->label('User'),
-                TextEntry::make('description')
-                    ->label('Action'),
-                TextEntry::make('subject_type')
-                    ->label('Model')
-                    ->formatStateUsing(fn($state)=> class_basename($state)),
-                TextEntry::make('subject_id')
-                    ->label('ID'),
-                TextEntry::make('created_at')
-                    ->dateTime(),
-                    ]),
+                        TextEntry::make('causer.name')
+                            ->label('Pengguna')
+                            ->placeholder('-'),
+                        TextEntry::make('description')
+                            ->label('Aksi')
+                            ->formatStateUsing(fn (?string $state): string => match ($state) {
+                                'created' => 'Dibuat',
+                                'updated' => 'Diperbarui',
+                                'deleted' => 'Dihapus',
+                                default => (string) $state,
+                            }),
+                        TextEntry::make('subject_type')
+                            ->label('Jenis Data')
+                            ->formatStateUsing(fn ($state): string => ActivityLogsTable::subjectLabel($state))
+                            ->placeholder('-'),
+                        TextEntry::make('subject_id')
+                            ->label('ID Data')
+                            ->placeholder('-'),
+                        TextEntry::make('created_at')
+                            ->label('Waktu')
+                            ->dateTime('d M Y • H:i'),
+                    ])
+                    ->columns(2),
             ]);
     }
 }

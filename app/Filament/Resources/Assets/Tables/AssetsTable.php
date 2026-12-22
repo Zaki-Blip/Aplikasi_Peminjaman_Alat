@@ -22,74 +22,97 @@ class AssetsTable
     {
         return $table
             ->columns([
-                ColumnGroup::make('Asset Details',[
+                ColumnGroup::make('Detail Alat', [
                     ImageColumn::make('image')
-                    ->disk('public')
-                    ->imageSize(50),
-                TextColumn::make('name')
-                    ->label('Name')
-                    ->searchable(),
-                TextColumn::make('code')
-                    ->label('Code')
-                    ->searchable(),
-                TextColumn::make('category.name')
-                    ->label('Category')
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('purchase_price')
-                    ->label('Purchase Year')
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('procurement_year')
-                    ->label('Procurement Year')
-                    ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('funding_source')
-                    ->label('Funding Source')
-                    ->toggleable(isToggledHiddenByDefault: true),
+                        ->label('Foto')
+                        ->disk('public')
+                        ->imageSize(44),
+                    TextColumn::make('name')
+                        ->label('Nama Alat')
+                        ->searchable()
+                        ->sortable(),
+                    TextColumn::make('code')
+                        ->label('Kode')
+                        ->fontFamily(\Filament\Support\Enums\FontFamily::Mono)
+                        ->searchable(),
+                    TextColumn::make('category.name')
+                        ->label('Kategori')
+                        ->placeholder('-')
+                        ->sortable()
+                        ->toggleable(isToggledHiddenByDefault: true),
+                    TextColumn::make('purchase_price')
+                        ->label('Harga Pembelian')
+                        ->money('IDR', locale: 'id')
+                        ->placeholder('-')
+                        ->toggleable(isToggledHiddenByDefault: true),
+                    TextColumn::make('procurement_year')
+                        ->label('Tahun Pengadaan')
+                        ->placeholder('-')
+                        ->toggleable(isToggledHiddenByDefault: true),
+                    TextColumn::make('funding_source')
+                        ->label('Sumber Dana')
+                        ->placeholder('-')
+                        ->toggleable(isToggledHiddenByDefault: true),
                 ]),
-                ColumnGroup::make('Asset Condition/Stock',[
+                ColumnGroup::make('Kondisi & Stok', [
                     TextColumn::make('good_qty')
-                    ->label('Good')
-                    ->numeric(),
-                TextColumn::make('damaged_qty')
-                    ->label('Damaged')
-                    ->numeric(),
-                TextColumn::make('borrowed_qty')
-                    ->label('Borrowed')
-                    ->numeric() ,
-                TextColumn::make('lost_qty')
-                    ->label('Lost')
-                    ->numeric(),
-                TextColumn::make('total_qty')
-                    ->label('Total')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('available_qty')
-                    ->label('Available')
-                    ->numeric()
-                    ->getStateUsing(fn($record)=>$record->good_qty - $record->borrowed_qty  )
-                    ->badge(),
-
+                        ->label('Baik')
+                        ->numeric()
+                        ->alignCenter(),
+                    TextColumn::make('damaged_qty')
+                        ->label('Rusak')
+                        ->numeric()
+                        ->alignCenter()
+                        ->color(fn (int $state): string => $state > 0 ? 'warning' : 'gray'),
+                    TextColumn::make('borrowed_qty')
+                        ->label('Dipinjam')
+                        ->numeric()
+                        ->alignCenter(),
+                    TextColumn::make('lost_qty')
+                        ->label('Hilang')
+                        ->numeric()
+                        ->alignCenter()
+                        ->color(fn (int $state): string => $state > 0 ? 'danger' : 'gray'),
+                    TextColumn::make('total_qty')
+                        ->label('Total')
+                        ->numeric()
+                        ->alignCenter()
+                        ->sortable(),
+                    TextColumn::make('available_qty')
+                        ->label('Tersedia')
+                        ->getStateUsing(fn ($record) => $record->good_qty - $record->borrowed_qty)
+                        ->badge()
+                        ->color(fn (int $state): string => match (true) {
+                            $state <= 0 => 'danger',
+                            $state <= 1 => 'warning',
+                            default => 'success',
+                        }),
                 ]),
-
 
                 IconColumn::make('is_available')
+                    ->label('Aktif')
                     ->boolean()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('created_at')
-                    ->dateTime()
+                    ->label('Dibuat Pada')
+                    ->dateTime('d M Y • H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
-                    ->dateTime()
+                    ->label('Terakhir Diperbarui')
+                    ->dateTime('d M Y • H:i')
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 SelectFilter::make('category_id')
-                ->label('Category')
-                ->relationship('category','name'),
+                    ->label('Kategori')
+                    ->relationship('category', 'name'),
                 TernaryFilter::make('is_available')
-                ->label('Availability')
+                    ->label('Status Ketersediaan')
+                    ->placeholder('Semua alat')
+                    ->trueLabel('Tersedia')
+                    ->falseLabel('Tidak tersedia'),
             ])
             ->recordActions([
                 ViewAction::make(),
@@ -102,6 +125,9 @@ class AssetsTable
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),
                 ]),
-            ]);
+            ])
+            ->emptyStateHeading('Belum ada alat')
+            ->emptyStateDescription('Tambahkan alat pertama Anda untuk mulai mengelola inventaris.')
+            ->emptyStateIcon('heroicon-o-cube');
     }
 }

@@ -13,7 +13,6 @@ use App\Models\Asset;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
-//use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
@@ -21,11 +20,21 @@ class AssetResource extends Resource
 {
     protected static ?string $model = Asset::class;
 
-     protected static ?int $navigationSort = 1;
+    protected static ?string $navigationLabel = 'Aset';
 
-    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-computer-desktop';
-    protected static string|BackedEnum|null $activeNavigationIcon = 'heroicon-s-computer-desktop';
-    protected static string|UnitEnum|null $navigationGroup = 'Asset Management';
+    protected static ?string $modelLabel = 'Aset';
+
+    protected static ?string $pluralModelLabel = 'Aset';
+
+    protected static ?string $recordTitleAttribute = 'name';
+
+    protected static ?int $navigationSort = 1;
+
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-cube';
+
+    protected static string|BackedEnum|null $activeNavigationIcon = 'heroicon-s-cube';
+
+    protected static string|UnitEnum|null $navigationGroup = 'Manajemen Aset';
 
     public static function form(Schema $schema): Schema
     {

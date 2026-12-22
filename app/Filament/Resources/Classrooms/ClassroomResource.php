@@ -19,15 +19,22 @@ use UnitEnum;
 class ClassroomResource extends Resource
 {
     protected static ?string $model = Classroom::class;
-    protected static ?string $navigationLabel = "Classes";
-    protected static ?string $breadCrumb = "Classes";
-    protected static ?string $modelLabel =  "Classes";
+
+    protected static ?string $navigationLabel = 'Kelas';
+
+    protected static ?string $modelLabel = 'Kelas';
+
+    protected static ?string $pluralModelLabel = 'Kelas';
+
+    protected static ?string $recordTitleAttribute = 'name';
+
     protected static ?int $navigationSort = 2;
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-building-library';
+
     protected static string|BackedEnum|null $activeNavigationIcon = 'heroicon-s-building-library';
-    protected static string|UnitEnum|null $navigationGroup = 'Student Management';
-    protected static ?string $recordTitleAttribute = 'Id';
+
+    protected static string|UnitEnum|null $navigationGroup = 'Data Akademik';
 
     public static function form(Schema $schema): Schema
     {

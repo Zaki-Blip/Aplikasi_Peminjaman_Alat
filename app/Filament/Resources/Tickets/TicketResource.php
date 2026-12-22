@@ -17,30 +17,41 @@ use Filament\Schemas\Schema;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
-//use Illuminate\Support\Facades\Auth;
+use UnitEnum;
 
 class TicketResource extends Resource
 {
-    public static function getEloquentQuery(): Builder
-{
-    $query = parent::getEloquentQuery();
-
-    /** @var User|null $user */
-    $user = Auth::user();
-
-    if ($user?->hasAnyRole(['super_admin', 'staff'])) {
-        return $query;
-    }
-
-    return $query->where('user_id', $user?->id);
-}
     protected static ?string $model = Ticket::class;
 
+    protected static ?string $navigationLabel = 'Peminjaman';
+
+    protected static ?string $modelLabel = 'Peminjaman';
+
+    protected static ?string $pluralModelLabel = 'Peminjaman';
+
+    protected static ?string $recordTitleAttribute = 'ticket_number';
+
+    protected static ?int $navigationSort = 1;
+
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-ticket';
+
     protected static string|BackedEnum|null $activeNavigationIcon = 'heroicon-s-ticket';
 
-    protected static ?string $recordTitleAttribute = 'id';
+    protected static string|UnitEnum|null $navigationGroup = 'Operasional';
 
+    public static function getEloquentQuery(): Builder
+    {
+        $query = parent::getEloquentQuery();
+
+        /** @var User|null $user */
+        $user = Auth::user();
+
+        if ($user?->hasAnyRole(['super_admin', 'staff'])) {
+            return $query;
+        }
+
+        return $query->where('user_id', $user?->id);
+    }
 
     public static function form(Schema $schema): Schema
     {
@@ -73,5 +84,4 @@ class TicketResource extends Resource
             'edit' => EditTicket::route('/{record}/edit'),
         ];
     }
-
 }

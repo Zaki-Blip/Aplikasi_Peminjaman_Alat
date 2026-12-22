@@ -1,59 +1,128 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Aplikasi Peminjaman Alat
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web untuk mengelola peminjaman, pengembalian, dan inventaris alat sekolah. Dibangun dengan **Laravel 12**, **Filament 4.12**, **Livewire**, **Filament Shield**, dan **Spatie Activitylog**.
 
-## About Laravel
+Panel admin (`/admin`) menggunakan tema gelap bergaya Linear: permukaan gelap, garis tipis, aksen lavender, dan font Inter lokal. Seluruh antarmuka berbahasa Indonesia.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Dashboard operasional**: ringkasan total alat, stok tersedia, sedang dipinjam, menunggu persetujuan, keterlambatan, dan total denda; grafik tren peminjaman 7 hari; komposisi status; daftar peminjaman terbaru, perlu tindakan, dan stok menipis.
+- **Peminjaman**: alur pengajuan hingga pengembalian (dipesan, dipinjam, verifikasi, dikembalikan, dibatalkan), filter status dan keterlambatan, aksi cepat, serta pembatasan data agar siswa hanya melihat peminjamannya sendiri.
+- **Pengembalian alat**: pencatatan kondisi alat saat kembali (baik/rusak) beserta denda kerusakan.
+- **Manajemen aset**: data aset dan kategori, stok (baik, rusak, dipinjam, hilang, tersedia, total), foto, harga pembelian, tahun pengadaan, dan sumber dana.
+- **Data akademik**: siswa, kelas, dan jurusan.
+- **Pengguna & akses**: manajemen pengguna dan peran dengan permission Filament Shield (`super_admin`, `staff`, `student`, `panel_user`).
+- **Log aktivitas**: riwayat pembuatan, perubahan, dan penghapusan data.
+- **Tema**: mode gelap sebagai bawaan dan mode terang, tanpa shadow/gradient, responsif, serta menghormati `prefers-reduced-motion`.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Kebutuhan
 
-## Learning Laravel
+- PHP 8.2+ (disarankan 8.3) beserta ekstensi umum Laravel (`pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `gd`, dll.)
+- Composer
+- MySQL / MariaDB (database default: `db_peminjaman`)
+- Node.js & NPM (opsional, untuk build aset frontend)
+- Laragon, XAMPP, atau web server lain
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Instalasi
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+composer install
 
-## Laravel Sponsors
+# Salin konfigurasi environment
+cp .env.example .env        # Windows: copy .env.example .env
+php artisan key:generate
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Sesuaikan `.env`, terutama:
 
-### Premium Partners
+```dotenv
+APP_URL=http://localhost:8004
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=db_peminjaman
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-## Contributing
+Siapkan database lalu jalankan migrasi:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+php artisan migrate
+php artisan storage:link   # agar foto alat yang diunggah dapat diakses publik
+```
 
-## Code of Conduct
+Jalankan aplikasi:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan serve
+```
 
-## Security Vulnerabilities
+Buka `http://127.0.0.1:8000/admin` (atau sesuai `APP_URL`). Halaman login berada di `/admin/login`.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Menyiapkan akun & peran
 
-## License
+Database kosong belum memiliki pengguna. Anda dapat:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+1. Membuat akun demo beserta peran dan permission-nya:
+
+```bash
+php artisan db:seed --class=DemoAccountSeeder
+```
+
+Seeder ini bersifat idempoten dan membuat peran `super_admin`, `staff`, `student`, `panel_user`, permission Filament Shield, serta akun demo berikut (kata sandi demo tidak ditulis di repositori ini):
+
+- `admin@sekolah.test` — `super_admin`
+- `staff@sekolah.test` — `staff`
+- `siswa1@sekolah.test` s/d `siswa6@sekolah.test` — `student`
+
+2. Mengimpor dump database lama di `Dokum/database/lat1.sql` ke database `db_peminjaman`, lalu login dengan akun yang ada di dalamnya; atau
+3. Membuat pengguna baru, lalu mengatur peran dan permission melalui Filament Shield:
+
+```bash
+php artisan shield:generate --all
+php artisan shield:super-admin   # pilih user yang akan dijadikan super admin
+```
+
+## Peran
+
+| Peran | Ringkasan |
+| --- | --- |
+| `super_admin` | Akses penuh ke seluruh panel dan pengaturan peran. |
+| `staff` | Mengelola persetujuan/verifikasi peminjaman, pengembalian, dan melihat data operasional sesuai permission. |
+| `student` | Mengajukan peminjaman dan melihat data peminjaman miliknya sendiri. |
+| `panel_user` | Akses dasar panel dengan permission tambahan sesuai pengaturan. |
+
+## Tema & Kustomisasi
+
+- `public/css/filament/linear.css` — token warna dan override komponen Filament (tanpa layer Tailwind agar dapat menimpa `@layer utilities`). Dimuat lewat panel di `app/Providers/Filament/AdminPanelProvider.php`.
+- Palet utama: canvas `#010102`, surface `#0f1011`/`#141516`/`#18191a`, hairline `#23252a`/`#34343a`, teks `#f7f8f8`, aksen lavender `#5e6ad2`, sukses `#27a644`, info `#4ea7fc`, peringatan `#f2c94c`, bahaya `#eb5757`.
+- Font Inter dimuat secara lokal dari aset Filament (tanpa CDN).
+- `app/Http/Middleware/SetLocale.php` memaksa locale aplikasi dan Carbon ke `id` untuk panel admin, tanpa mengubah `APP_LOCALE` di `.env`.
+- `app/Support/TicketStatus.php` dan `app/Support/AssetCondition.php` — label dan warna status peminjaman serta kondisi alat.
+
+## Struktur Utama
+
+```text
+app/
+├─ Filament/
+│  ├─ Pages/
+│  │  ├─ Dashboard.php          # Dashboard kustom (hero + widget)
+│  │  └─ Auth/Login.php         # Halaman login berbahasa Indonesia
+│  ├─ Resources/                # Activities, AssetReturns, Assets, Categories,
+│  │                            # Classrooms, Majors, Roles, Students, Tickets, Users
+│  └─ Widgets/                  # Statistik, grafik, dan tabel ringkasan dashboard
+├─ Http/Middleware/SetLocale.php
+└─ Support/                     # Helper label/warna status dan kondisi
+
+public/css/filament/linear.css  # Tema Linear
+resources/views/filament/pages/dashboard-hero.blade.php
+Dokum/                          # Dokumentasi, screenshot, dan dump database lama
+```
+
+## Catatan
+
+- Akun demo dibuat dengan `php artisan db:seed --class=DemoAccountSeeder`; kata sandinya tidak ditulis di repositori ini.
+- `Dokum/database/lat1.sql` adalah dump database lama dan menggunakan sintaks MySQL. Migrasi `add_cancelled_to_tickets_status_enum` juga khusus MySQL, sehingga tidak dijalankan pada pengujian sqlite in-memory.
+- Mode gelap aktif secara default; pengguna dapat berganti tema lewat menu pengguna di pojok kanan atas.

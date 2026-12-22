@@ -3,10 +3,8 @@
 namespace App\Filament\Resources\Tickets\Schemas;
 
 use Filament\Forms\Components\DatePicker;
-//use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
-//use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 
@@ -16,24 +14,31 @@ class TicketForm
     {
         return $schema
             ->components([
-                Section::make('Landing Transaction')
-                    ->description('Assigned an asset to requster and set the expected return date.')
+                Section::make('Detail Peminjaman')
+                    ->description('Tentukan pemohon, alat yang dipinjam, dan batas waktu pengembalian.')
+                    ->icon('heroicon-o-ticket')
                     ->schema([
-                Select::make('user_id')
-                    ->required()
-                    ->label('Requester')
-                    ->relationship('user','name'),
-                Select::make('asset_id')
-                    ->required()
-                    ->label('Asset')
-                    ->relationship('asset','name'),
-                DatePicker::make('due_at')
-                    ->label('Due Data'),
-                Textarea::make('note')
-                    ->label('additional note')
+                        Select::make('user_id')
+                            ->label('Pemohon')
+                            ->relationship('user', 'name')
+                            ->searchable()
+                            ->required(),
+                        Select::make('asset_id')
+                            ->label('Alat')
+                            ->relationship('asset', 'name')
+                            ->searchable()
+                            ->required(),
+                        DatePicker::make('due_at')
+                            ->label('Batas Pengembalian')
+                            ->helperText('Tanggal alat harus dikembalikan.'),
+                        Textarea::make('note')
+                            ->label('Catatan Tambahan')
+                            ->placeholder('Contoh: dipakai untuk praktik di laboratorium.')
+                            ->rows(3)
+                            ->columnSpanFull(),
+                    ])
+                    ->columns(3)
                     ->columnSpanFull(),
-                ])->columns(3)
-                ->columnSpanFull(),
             ]);
     }
 }

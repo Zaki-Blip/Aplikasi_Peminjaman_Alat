@@ -42,11 +42,23 @@ class RoleResource extends Resource
     use HasShieldFormComponents;
 
     protected static ?string $recordTitleAttribute = 'name';
+
+    protected static ?string $navigationLabel = 'Peran';
+
+    protected static ?string $modelLabel = 'Peran';
+
+    protected static ?string $pluralModelLabel = 'Peran';
+
     protected static ?int $navigationSort = 2;
 
     protected static string|BackedEnum|null $navigationIcon = "heroicon-o-shield-check";
     protected static string|BackedEnum|null $activeNavigationIcon = "heroicon-s-shield-check";
-    protected static string|UnitEnum|null $navigationGroup = "User Management";
+    protected static string|UnitEnum|null $navigationGroup = "Pengguna & Akses";
+
+    public static function getNavigationLabel(): string
+    {
+        return 'Peran';
+    }
 
     #[Override]
     public static function form(Schema $schema): Schema
@@ -55,7 +67,9 @@ class RoleResource extends Resource
             ->components([
                 Grid::make()
                     ->schema([
-                        Section::make()
+                        Section::make('Informasi Peran')
+                            ->description('Atur nama peran dan izin akses yang dimilikinya.')
+                            ->icon('heroicon-o-shield-check')
                             ->schema([
                                 TextInput::make('name')
                                     ->label(__('filament-shield::filament-shield.field.name'))
@@ -112,6 +126,7 @@ class RoleResource extends Resource
                     ->default('Global')
                     ->badge()
                     ->color(fn (mixed $state): string => str($state)->contains('Global') ? 'gray' : 'primary')
+                    // Label tim bawaan Shield dibiarkan apa adanya.
                     ->label(__('filament-shield::filament-shield.column.team'))
                     ->searchable()
                     ->visible(fn (): bool => static::shield()->isCentralApp() && Utils::isTenancyEnabled()),
