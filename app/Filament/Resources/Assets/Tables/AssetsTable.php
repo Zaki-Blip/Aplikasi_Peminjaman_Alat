@@ -26,7 +26,10 @@ class AssetsTable
                     ImageColumn::make('image')
                         ->label('Foto')
                         ->disk('public')
-                        ->imageSize(44),
+                        ->visibility('public')
+                        ->imageSize(60)
+                        ->square()
+                        ->defaultImageUrl(url('/images/no-image.png')),
                     TextColumn::make('name')
                         ->label('Nama Alat')
                         ->searchable()
